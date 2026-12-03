@@ -92,13 +92,26 @@ temporary policy with authenticated Admin policies.
 
 ## Staging keepalive
 
-The daily GitHub Actions workflow `.github/workflows/staging-supabase-keepalive.yml`
-performs one read-only request to `public.news` (`select=id`, limit 1) using
-the staging URL and publishable key stored as GitHub Actions secrets. The
-script validates that the URL points only to staging. It reads no tournament
-or registration data and makes no database changes. Keep this read on a table
-that grants public `SELECT`; do not loosen tournament-table permissions for
-the keepalive.
+GitHub Actions runs `.github/workflows/staging-supabase-keepalive.yml` daily at
+12:17 UTC and supports manual runs with `workflow_dispatch`. It reads only one
+identifier from `public.news` with `GET /rest/v1/news?select=id&limit=1`. The
+workflow uses the GitHub Actions secrets `STAGING_SUPABASE_URL` and
+`STAGING_SUPABASE_PUBLISHABLE_KEY`; never put their values in this guide or in
+the repository.
+
+The script accepts only staging project `vcjhufuklqwvnqmarpqi` and explicitly
+refuses the production project. The read is anonymous and read-only; it does
+not retrieve tournament or registration records or change database data. The
+previous request to `public.tournaments` failed because anonymous `SELECT` is
+not granted there. Keep the keepalive on a table that already permits public
+`SELECT`; do not loosen tournament-table permissions for it.
+
+The script was run directly against staging and returned `PASS`. Confirm the
+next scheduled GitHub Actions run to verify the repository secrets and hosted
+workflow end to end. GitHub workflow email notifications depend on the
+repository notification settings; a failure-only preference will not send an
+email for a successful run. Check the workflow's Actions page when no success
+email arrives.
 
 ## Troubleshooting
 
