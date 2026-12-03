@@ -37,7 +37,7 @@ export async function runStagingKeepalive({
   }
 
   const response = await fetchImplementation(
-    `${origin}/rest/v1/tournaments?select=id&limit=1`,
+    `${origin}/rest/v1/news?select=id&limit=1`,
     {
       method: "GET",
       headers: {

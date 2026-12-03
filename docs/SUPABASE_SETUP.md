@@ -90,6 +90,16 @@ verified.
 When Supabase Auth is implemented, revoke anonymous `UPDATE` and replace the
 temporary policy with authenticated Admin policies.
 
+## Staging keepalive
+
+The daily GitHub Actions workflow `.github/workflows/staging-supabase-keepalive.yml`
+performs one read-only request to `public.news` (`select=id`, limit 1) using
+the staging URL and publishable key stored as GitHub Actions secrets. The
+script validates that the URL points only to staging. It reads no tournament
+or registration data and makes no database changes. Keep this read on a table
+that grants public `SELECT`; do not loosen tournament-table permissions for
+the keepalive.
+
 ## Troubleshooting
 
 - Missing environment variables: set both names above and restart Next.js.
